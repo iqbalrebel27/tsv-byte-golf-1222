@@ -1,3 +1,2 @@
-import f from'fs'
-let[n]=f.readdirSync('/input'),r=(f.readFileSync('/input/'+n)+'').slice(0,-1).split('\n').map(x=>[x.split('\t')[1].replace(/\d+/g,d=>d.padStart(99,0)),x])
-f.writeFileSync('/output/'+n.slice(0,-2)+'out',r.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]).map(x=>x[1]).join('\n')+'\n')
+f=require('fs'),[p]=f.globSync('/input/*'),k=x=>x.split('\t')[1].replace(/\d+/g,d=>d.padStart(99,0))
+f.writeFileSync('/output/'+p.slice(7,-2)+'out',(f.readFileSync(p)+'').slice(0,-1).split('\n').sort((a,b,c=k(a))=>(c>k(b))-(c<k(b))).join('\n')+'\n')
